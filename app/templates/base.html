@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="bn">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ title or 'Smart Agro Farm' }}</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+{% if user is defined and user %}
+<header class="global-nav">
+  <a class="global-brand" href="/dashboard">🌱 Smart Agro Farm</a>
+  <nav class="global-links" aria-label="প্রধান মেনু">
+    <a href="/dashboard">Dashboard</a><a href="/cattle">গরু</a><a href="/milk">দুধ</a><a href="/finance">আয়-ব্যয়</a><a href="/sales">গরু বিক্রি</a><a href="/medical">চিকিৎসা ও টিকা</a><a href="/feed">খাদ্য ও স্টক</a><a href="/staff">কর্মচারী</a>
+  </nav>
+  <form method="post" action="/auth/logout"><button class="global-logout" type="submit">Logout</button></form>
+</header>
+{% endif %}
+<main class="page">{% block content %}{% endblock %}</main>
+</body></html>

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<section class="welcome"><p class="muted">{{ farm.farm_name }}</p><h1>গরু বিক্রির ব্যবস্থাপনা</h1><p>বিক্রির রেকর্ড, মোট বিক্রয়মূল্য ও বকেয়া হিসাব</p></section>
+{% if message %}<p class="notice">{{ message }}</p>{% endif %}
+<section class="stats"><article class="stat"><span>মোট বিক্রয়মূল্য</span><strong>৳ {{ '%.2f'|format(total_sales|float) }}</strong></article><article class="stat"><span>বকেয়া / আংশিক পেমেন্ট</span><strong>৳ {{ '%.2f'|format(due_sales|float) }}</strong></article><article class="stat"><span>মোট বিক্রির রেকর্ড</span><strong>{{ sales|length }}</strong></article></section>
+<section class="notice"><a class="primary-link" href="/sales/new">＋ নতুন গরু বিক্রি যোগ করুন</a></section>
+<section class="notice"><h3>বিক্রির তালিকা</h3><div style="overflow-x:auto"><table><tr><th>তারিখ</th><th>গরুর ID</th><th>ক্রেতা</th><th>মোবাইল</th><th>বিক্রয়মূল্য</th><th>পেমেন্ট</th></tr>{% for s in sales %}<tr><td>{{ s.sale_date }}</td><td>{{ s.cattle_id }}</td><td>{{ s.buyer_name }}</td><td>{{ s.buyer_mobile or '—' }}</td><td>৳ {{ s.sale_price }}</td><td>{% if s.payment_status == 'paid' %}পরিশোধিত{% elif s.payment_status == 'due' %}বাকি{% else %}আংশিক{% endif %}</td></tr>{% else %}<tr><td colspan="6">এখনো কোনো বিক্রির রেকর্ড নেই</td></tr>{% endfor %}</table></div></section>
+<p class="muted">নোট: সম্পূর্ণ Paid বিক্রি Finance-এর আয়ের তালিকায় স্বয়ংক্রিয়ভাবে যোগ হয়। Due/Partial বিক্রির টাকা আদায় হলে Finance-এ আয় হিসেবে আলাদাভাবে যোগ করবে।</p>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<section class="welcome"><p class="muted">{{ farm.farm_name }}</p><h1>{% if kind == 'income' %}নতুন আয় যোগ করুন{% else %}নতুন খরচ যোগ করুন{% endif %}</h1></section>
+{% if message %}<p class="notice">{{ message }}</p>{% endif %}
+<section class="notice"><form method="post" action="/finance/{% if kind == 'income' %}income{% else %}expense{% endif %}/new">
+<label>তারিখ</label><input type="date" name="{% if kind == 'income' %}income_date{% else %}expense_date{% endif %}" value="{{ today }}" required>
+<label>খরচ/আয়ের খাত</label><select name="category" required><option value="">নির্বাচন করুন</option>{% for c in categories %}<option value="{{ c }}">{{ c }}</option>{% endfor %}</select>
+<label>পরিমাণ (টাকা)</label><input type="number" name="amount" min="0.01" step="0.01" required placeholder="যেমন: 1500">
+<label>বিবরণ (ঐচ্ছিক)</label><textarea name="description" rows="3" placeholder="বিস্তারিত লিখুন"></textarea>
+<button type="submit">সংরক্ষণ করুন</button> <a href="/finance">ফিরে যান</a></form></section>{% endblock %}
