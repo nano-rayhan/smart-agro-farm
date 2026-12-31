@@ -1,12 +1,20 @@
 <!doctype html>
 <html lang="bn">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ title or 'Smart Agro Farm' }}</title><link rel="stylesheet" href="/static/style.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ title or 'Smart Agro Farm' }}</title><link rel="stylesheet" href="/static/style.css?v=nav-single-row-3"></head>
 <body>
 {% if user is defined and user %}
 <header class="global-nav">
   <a class="global-brand" href="/dashboard">🌱 Smart Agro Farm</a>
   <nav class="global-links" aria-label="প্রধান মেনু">
-    <a href="/dashboard">Dashboard</a><a href="/cattle">গরু</a><a href="/milk">দুধ</a><a href="/finance">আয়-ব্যয়</a><a href="/sales">গরু বিক্রি</a><a href="/medical">চিকিৎসা ও টিকা</a><a href="/feed">খাদ্য ও স্টক</a><a href="/staff">কর্মচারী</a>
+    <a href="/dashboard" class="{% if request.url.path == '/dashboard' or request.url.path == '/' %}active{% endif %}" {% if request.url.path == '/dashboard' or request.url.path == '/' %}aria-current="page"{% endif %}>Dashboard</a>
+    <a href="/cattle" class="{% if request.url.path.startswith('/cattle') %}active{% endif %}" {% if request.url.path.startswith('/cattle') %}aria-current="page"{% endif %}>গরু</a>
+    <a href="/milk" class="{% if request.url.path.startswith('/milk') %}active{% endif %}" {% if request.url.path.startswith('/milk') %}aria-current="page"{% endif %}>দুধ</a>
+    <a href="/finance" class="{% if request.url.path.startswith('/finance') %}active{% endif %}" {% if request.url.path.startswith('/finance') %}aria-current="page"{% endif %}>আয়-ব্যয়</a>
+    <a href="/sales" class="{% if request.url.path.startswith('/sales') %}active{% endif %}" {% if request.url.path.startswith('/sales') %}aria-current="page"{% endif %}>গরু বিক্রি</a>
+    <a href="/medical" class="{% if request.url.path.startswith('/medical') %}active{% endif %}" {% if request.url.path.startswith('/medical') %}aria-current="page"{% endif %}>চিকিৎসা ও টিকা</a>
+    <a href="/feed" class="{% if request.url.path.startswith('/feed') %}active{% endif %}" {% if request.url.path.startswith('/feed') %}aria-current="page"{% endif %}>খাদ্য ও স্টক</a>
+    <a href="/staff" class="{% if request.url.path.startswith('/staff') %}active{% endif %}" {% if request.url.path.startswith('/staff') %}aria-current="page"{% endif %}>কর্মচারী</a>
+    <a href="/auth/account-settings" class="{% if request.url.path.startswith('/auth/account-settings') %}active{% endif %}" {% if request.url.path.startswith('/auth/account-settings') %}aria-current="page"{% endif %}>Account Settings</a>
   </nav>
   <form method="post" action="/auth/logout"><button class="global-logout" type="submit">Logout</button></form>
 </header>

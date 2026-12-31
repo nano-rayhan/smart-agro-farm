@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="form-card">
+  <h1>Account Settings</h1>
+  <p class="muted">আপনার Smart Agro Farm account পরিচালনা করুন।</p>
+  {% if message %}<div class="alert">{{ message }}</div>{% endif %}
+  <div class="alert" style="margin:16px 0">
+    <strong>সতর্কতা:</strong> Account স্থায়ীভাবে delete করলে আপনার farm, cattle, milk records, sales, income, expenses, staff, salary, medical, vaccination এবং feed-এর সব তথ্য মুছে যাবে। এই কাজটি Undo করা যাবে না।
+  </div>
+  <h2 style="color:#b42318">Permanently Delete Account</h2>
+  <form method="post" action="/auth/delete-account" onsubmit="return confirm('আপনি কি নিশ্চিত? আপনার account এবং সব farm data স্থায়ীভাবে মুছে যাবে।');">
+    <div class="form-grid">
+      <div class="full"><label>বর্তমান Password *</label><input type="password" name="password" required autocomplete="current-password"></div>
+      <div class="full"><label>নিশ্চিত করতে DELETE লিখুন *</label><input name="confirmation" required autocomplete="off" placeholder="DELETE"></div>
+    </div>
+    <button type="submit" style="background:#b42318">আমার Account স্থায়ীভাবে Delete করুন</button>
+  </form>
+</section>
+{% endblock %}

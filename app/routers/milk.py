@@ -32,13 +32,13 @@ def milk_home(request: Request, user=Depends(get_current_user), db: Session=Depe
 
 @router.get("/production/new")
 def production_page(request:Request,user=Depends(get_current_user),db:Session=Depends(get_db)):
-    farm=farm_for(user,db); cattle=db.scalars(select(Cattle).where(Cattle.farm_id==farm.id,Cattle.status=="active",Cattle.gender=="female").order_by(Cattle.serial_number)).all()
+    farm=farm_for(user,db); cattle=db.scalars(select(Cattle).where(Cattle.farm_id==farm.id,Cattle.status=="active",Cattle.cattle_type=="গাভী").order_by(Cattle.serial_number)).all()
     return templates.TemplateResponse(request,"milk/production_form.html",{"request":request,"user":user,"farm":farm,"cattle":cattle,"today":date.today(),"message":request.query_params.get("message")})
 
 @router.post("/production/new")
 def production_create(request:Request,cattle_id:UUID=Form(...),record_date:date=Form(...),morning_milk:Decimal=Form(...),afternoon_milk:Decimal=Form(...),user=Depends(get_current_user),db:Session=Depends(get_db)):
     farm=farm_for(user,db)
-    cattle=db.scalar(select(Cattle).where(Cattle.id==cattle_id,Cattle.farm_id==farm.id,Cattle.status=="active",Cattle.gender=="female"))
+    cattle=db.scalar(select(Cattle).where(Cattle.id==cattle_id,Cattle.farm_id==farm.id,Cattle.status=="active",Cattle.cattle_type=="গাভী"))
     if not cattle or morning_milk<0 or afternoon_milk<0 or morning_milk+afternoon_milk<=0:
         return RedirectResponse("/milk/production/new?message=সঠিক গরু ও দুধের পরিমাণ দিন",303)
     item=MilkRecord(farm_id=farm.id,cattle_id=cattle.id,record_date=record_date,morning_milk=morning_milk,afternoon_milk=afternoon_milk,total_milk=morning_milk+afternoon_milk)

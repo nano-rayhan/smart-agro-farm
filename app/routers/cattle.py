@@ -104,7 +104,7 @@ def cattle_new_page(request: Request, user=Depends(get_current_user), db: Sessio
 @router.post("/new")
 async def cattle_create(
     request: Request,
-    serial_number: str = Form(...), name: str = Form(""), gender: str = Form(...),
+    serial_number: str = Form(...), name: str = Form(""), cattle_type: str = Form(...),
     breed: str = Form(""), date_of_birth: str = Form(""), source: str = Form(...),
     purchase_price: str = Form(""), purchase_date: str = Form(""),
     current_weight: str = Form(""), health_status: str = Form("healthy"),
@@ -112,7 +112,7 @@ async def cattle_create(
 ):
     farm = current_farm(user, db)
     serial_number = serial_number.strip()
-    if not serial_number or gender not in {"male", "female"} or source not in {"born", "purchased"}:
+    if not serial_number or cattle_type not in {"ষাঁড়", "গাভী", "বলদ"} or source not in {"born", "purchased"}:
         return RedirectResponse("/cattle/new?message=তথ্যগুলো সঠিকভাবে পূরণ করুন", status_code=303)
     try:
         date_of_birth = parse_optional_date(date_of_birth, "জন্ম তারিখ")
@@ -121,7 +121,7 @@ async def cattle_create(
         current_weight = parse_optional_float(current_weight, "বর্তমান ওজন")
         photo_name = await save_photo(photo)
         item = Cattle(farm_id=farm.id, serial_number=serial_number, name=name.strip() or None,
-                      gender=gender, breed=breed.strip() or None, date_of_birth=date_of_birth,
+                      cattle_type=cattle_type, breed=breed.strip() or None, date_of_birth=date_of_birth,
                       source=source, purchase_price=purchase_price, purchase_date=purchase_date,
                       current_weight=current_weight, health_status=health_status, status="active", photo=photo_name)
         db.add(item); db.commit()
@@ -151,7 +151,7 @@ def cattle_edit_page(cattle_id: uuid.UUID, request: Request, user=Depends(get_cu
 @router.post("/{cattle_id}/edit")
 async def cattle_update(
     cattle_id: uuid.UUID, request: Request,
-    serial_number: str = Form(...), name: str = Form(""), gender: str = Form(...),
+    serial_number: str = Form(...), name: str = Form(""), cattle_type: str = Form(...),
     breed: str = Form(""), date_of_birth: str = Form(""), source: str = Form(...),
     purchase_price: str = Form(""), purchase_date: str = Form(""),
     current_weight: str = Form(""), health_status: str = Form("healthy"),
@@ -160,7 +160,7 @@ async def cattle_update(
 ):
     farm = current_farm(user, db); item = get_cattle_or_404(cattle_id, farm.id, db)
     serial_number = serial_number.strip()
-    if not serial_number or gender not in {"male", "female"} or source not in {"born", "purchased"} or status not in {"active", "sold", "deceased"}:
+    if not serial_number or cattle_type not in {"ষাঁড়", "গাভী", "বলদ"} or source not in {"born", "purchased"} or status not in {"active", "sold", "deceased"}:
         return RedirectResponse(f"/cattle/{cattle_id}/edit?message=তথ্যগুলো সঠিকভাবে পূরণ করুন", status_code=303)
     try:
         date_of_birth = parse_optional_date(date_of_birth, "জন্ম তারিখ")
@@ -168,7 +168,7 @@ async def cattle_update(
         purchase_price = parse_optional_float(purchase_price, "ক্রয় মূল্য")
         current_weight = parse_optional_float(current_weight, "বর্তমান ওজন")
         new_photo = await save_photo(photo)
-        item.serial_number=serial_number; item.name=name.strip() or None; item.gender=gender
+        item.serial_number=serial_number; item.name=name.strip() or None; item.cattle_type=cattle_type
         item.breed=breed.strip() or None; item.date_of_birth=date_of_birth; item.source=source
         item.purchase_price=purchase_price; item.purchase_date=purchase_date
         item.current_weight=current_weight; item.health_status=health_status; item.status=status

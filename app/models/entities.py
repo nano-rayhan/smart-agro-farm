@@ -53,7 +53,7 @@ class Cattle(Base, UUIDMixin, TimestampMixin):
     serial_number: Mapped[str] = mapped_column(String(50), nullable=False)
     name: Mapped[str | None] = mapped_column(String(100))
     photo: Mapped[str | None] = mapped_column(String(255))
-    gender: Mapped[str] = mapped_column(String(10), nullable=False)
+    cattle_type: Mapped[str] = mapped_column(String(10), nullable=False)
     breed: Mapped[str | None] = mapped_column(String(100))
     date_of_birth: Mapped[date | None] = mapped_column(Date)
     source: Mapped[str] = mapped_column(String(20), default="born", nullable=False)
@@ -68,7 +68,7 @@ class Cattle(Base, UUIDMixin, TimestampMixin):
     __table_args__ = (
         UniqueConstraint("farm_id", "serial_number", name="uq_cattle_farm_serial"),
         UniqueConstraint("id", "farm_id", name="uq_cattle_id_farm"),
-        CheckConstraint("gender IN ('male', 'female')", name="ck_cattle_gender"),
+        CheckConstraint("cattle_type IN ('ষাঁড়', 'গাভী', 'বলদ')", name="ck_cattle_type"),
         CheckConstraint("status IN ('active', 'sold', 'deceased')", name="ck_cattle_status"),
         CheckConstraint("source IN ('born', 'purchased')", name="ck_cattle_source"),
         CheckConstraint("current_weight IS NULL OR current_weight >= 0", name="ck_cattle_weight"),

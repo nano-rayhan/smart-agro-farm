@@ -5,7 +5,8 @@ from app.config import settings
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 ALGORITHM = "HS256"
-SESSION_MINUTES = 60 * 12
+SESSION_DAYS = 30
+SESSION_MAX_AGE = SESSION_DAYS * 24 * 60 * 60
 
 
 def hash_password(password: str) -> str:
@@ -17,7 +18,7 @@ def verify_password(password: str, password_hash: str) -> bool:
 
 
 def create_access_token(user_id: str) -> str:
-    expires = datetime.now(timezone.utc) + timedelta(minutes=SESSION_MINUTES)
+    expires = datetime.now(timezone.utc) + timedelta(days=SESSION_DAYS)
     return jwt.encode({"sub": user_id, "exp": expires}, settings.SECRET_KEY, algorithm=ALGORITHM)
 
 
